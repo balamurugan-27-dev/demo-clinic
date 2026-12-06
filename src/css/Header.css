@@ -1,0 +1,259 @@
+
+/* =========================================================
+   HAVEN CLINIC — Header
+   Uses global design tokens from index.css
+   ========================================================= */
+
+.clinic-header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  background: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.clinic-header-container {
+  width: min(
+    100% - (var(--page-gutter) * 2),
+    var(--container-width)
+  );
+  min-height: 96px;
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.clinic-announcement {
+  padding: 0.55rem 1rem;
+  background: var(--color-botanical);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+/* Brand */
+
+.clinic-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.clinic-brand-name {
+  color: var(--color-botanical);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.2em;
+}
+
+.clinic-brand-subtitle {
+  margin-top: 0.4rem;
+  color: var(--color-coral);
+  font-family: var(--font-body);
+  font-size: 0.5625rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+/* Navigation */
+
+.clinic-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+}
+
+.clinic-navigation a {
+  position: relative;
+  padding-block: 0.5rem;
+  color: #345A52;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.clinic-navigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-coral);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-normal);
+}
+
+.clinic-navigation a:hover {
+  color: var(--color-forest);
+}
+
+.clinic-navigation a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Appointment button */
+
+.clinic-appointment-btn {
+  display: inline-flex;
+  min-height: 47px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-forest);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.clinic-appointment-btn:hover {
+  background: var(--color-botanical);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Mobile menu button */
+
+.clinic-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-botanical);
+  font-size: 1.35rem;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .clinic-header-container {
+    gap: 1.25rem;
+  }
+
+  .clinic-navigation {
+    gap: 1rem;
+  }
+
+  .clinic-navigation a {
+    font-size: 0.75rem;
+  }
+
+  .clinic-appointment-btn {
+    padding-inline: 1.1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .clinic-header-container {
+    min-height: 78px;
+    position: relative;
+  }
+
+  .clinic-menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  .clinic-navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 0.75rem var(--page-gutter) 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-ivory);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .clinic-navigation.open {
+    display: flex;
+  }
+
+  .clinic-navigation a {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+
+  .clinic-navigation a:last-child {
+    border-bottom: 0;
+  }
+
+  .clinic-navigation a::after {
+    display: none;
+  }
+
+  .clinic-appointment-btn {
+    min-height: 42px;
+    margin-left: 0.75rem;
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 420px) {
+  .clinic-header-container {
+    gap: 0.5rem;
+  }
+
+  .clinic-brand-name {
+    font-size: 1.3rem;
+  }
+
+  .clinic-brand-subtitle {
+    font-size: 0.5rem;
+  }
+
+  .clinic-appointment-btn {
+    min-height: 40px;
+    padding-inline: 0.75rem;
+    font-size: 0.6875rem;
+  }
+
+  .clinic-menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}

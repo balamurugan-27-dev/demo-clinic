@@ -1,0 +1,112 @@
+
+/* Main section */
+.clinic-gallery {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  overflow: hidden;
+  background: var(--color-ivory);
+}
+
+/* Heading */
+.clinic-gallery-header {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+.clinic-gallery-header h2 {
+  margin-bottom: 1rem;
+}
+
+.clinic-gallery-header p {
+  font-size: var(--text-lg);
+  margin-bottom: 0;
+}
+
+/* Scrolling container */
+.clinic-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Moving track */
+.clinic-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  animation: clinic-scroll 35s linear infinite;
+}
+
+/* Individual images */
+.clinic-marquee-item {
+  flex: 0 0 clamp(260px, 32vw, 420px);
+  height: clamp(220px, 28vw, 340px);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-mint);
+  box-shadow: var(--shadow-soft);
+}
+
+.clinic-marquee-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.clinic-marquee-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Infinite scrolling animation */
+@keyframes clinic-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
+/* Pause on hover */
+.clinic-marquee:hover .clinic-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .clinic-gallery-header {
+    margin-bottom: 2rem;
+  }
+
+  .clinic-marquee-track {
+    gap: 1rem;
+    animation-duration: 28s;
+  }
+
+  .clinic-marquee-item {
+    flex-basis: 280px;
+    height: 230px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .clinic-marquee-item {
+    flex-basis: 240px;
+    height: 200px;
+    border-radius: var(--radius-lg);
+  }
+
+  .clinic-marquee-track {
+    gap: 0.85rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .clinic-marquee-track {
+    animation: none;
+  }
+}
