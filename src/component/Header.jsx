@@ -6,10 +6,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "Our approach", path: "/about" },
-    { name: "Care & services", path: "/services" },
-    { name: "Our clinicians", path: "/doctors" },
-    { name: "Patient stories", path: "/testimonials" },
+    { name: "Our approach", path: "/" },
+    { name: "Care & services", path: "/#services" },
+    { name: "Our clinicians", path: "/" },
+    { name: "Patient stories", path: "/" },
   ];
 
   return (
@@ -34,7 +34,7 @@ export default function Header() {
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
           >
-            <i className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"}`}></i>
+            <i className={` ${menuOpen ? "bi-x-lg" : "bi-list"}`}></i>
           </button>
 
           <nav className={`clinic-navigation ${menuOpen ? "open" : ""}`}>
@@ -50,7 +50,7 @@ export default function Header() {
           </nav>
 
           <Link
-            to="/appointment"
+            to="/Booking"
             className="clinic-appointment-btn"
             onClick={() => setMenuOpen(false)}
           >

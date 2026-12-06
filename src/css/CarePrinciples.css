@@ -1,0 +1,86 @@
+
+.care-principles {
+  background: var(--color-sand);
+  padding: 2.5rem var(--page-gutter);
+}
+
+.care-principles-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.care-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.care-principle-card {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.care-principle-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.care-principle-number {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-coral);
+  font-weight: 700;
+}
+
+.care-principle-line {
+  width: 35px;
+  height: 2px;
+  background: var(--color-forest);
+}
+
+.care-principle-label {
+  display: block;
+  color: var(--color-forest);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.4rem;
+}
+
+.care-principle-card h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 400;
+  color: var(--color-botanical);
+  margin: 0 0 0.5rem;
+}
+
+.care-principle-card p {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .care-principles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .care-principles {
+    padding: 2rem var(--page-gutter);
+  }
+
+  .care-principles-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

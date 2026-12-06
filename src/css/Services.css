@@ -1,0 +1,384 @@
+
+/* =================================
+   SERVICES SECTION
+================================= */
+
+.clinic-services {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem var(--page-gutter);
+  background: var(--color-ivory);
+}
+
+.clinic-services-container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.clinic-services-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.clinic-services-title {
+  flex: 1;
+}
+
+.clinic-services-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.services-eyebrow-line {
+  width: 25px;
+  height: 1px;
+  background: var(--color-coral);
+}
+
+.clinic-services-heading h2 {
+  margin: 0;
+  color: var(--color-botanical);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4.5vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.clinic-services-heading h2 em {
+  color: var(--color-forest);
+  font-weight: 400;
+}
+
+.clinic-services-intro {
+  max-width: 340px;
+  padding-bottom: 0.4rem;
+}
+
+.clinic-services-intro p {
+  margin: 0 0 1.2rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.services-main-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--color-forest);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.services-main-link span {
+  transition: transform var(--transition-fast);
+}
+
+.services-main-link:hover span {
+  transform: translate(4px, -4px);
+}
+
+/* =================================
+   SERVICE CARDS
+================================= */
+
+.clinic-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.clinic-service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.clinic-service-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(36, 107, 92, 0.4);
+  box-shadow: var(--shadow-card);
+}
+
+/* Card top */
+
+.service-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.service-card-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--color-mint);
+  color: var(--color-forest);
+  font-size: 1.35rem;
+  transition:
+    transform 3s ease,
+    background 300ms ease;
+}
+
+.clinic-service-card:hover .service-card-icon {
+  transform: rotate(360deg);
+  background: var(--color-sand);
+}
+
+.service-card-number {
+  color: var(--color-coral);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Card content */
+
+.service-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card-content h3 {
+  margin: 0 0 0.7rem;
+  color: var(--color-botanical);
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.service-card-content p {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+/* Features */
+
+.service-card-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1.2rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.service-card-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+}
+
+.service-feature-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-forest);
+}
+
+/* Card link */
+
+.clinic-service-link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-link-arrow {
+  display: inline-block;
+  transition: transform 250ms ease;
+}
+
+.clinic-service-link:hover .service-link-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* Decorative circle */
+
+.service-card-decoration {
+  position: absolute;
+  right: -45px;
+  bottom: 55px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgba(36, 107, 92, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 400ms ease;
+}
+
+.clinic-service-card:hover .service-card-decoration {
+  transform: scale(1.5);
+}
+
+/* =================================
+   BOTTOM NOTE
+================================= */
+
+.services-bottom-note {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-sand);
+  border-radius: var(--radius-md);
+}
+
+.services-note-icon {
+  color: var(--color-forest);
+  font-size: 1.2rem;
+}
+
+.services-bottom-note p {
+  flex: 1;
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.services-bottom-note strong {
+  color: var(--color-botanical);
+}
+
+.services-bottom-note a {
+  flex-shrink: 0;
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1000px) {
+  .clinic-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clinic-service-card {
+    min-height: 290px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .clinic-services {
+    padding: 3rem var(--page-gutter);
+  }
+
+  .clinic-services-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .clinic-services-heading h2 {
+    font-size: 2.5rem;
+  }
+
+  .clinic-services-intro {
+    max-width: 100%;
+  }
+
+  .clinic-services-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .clinic-service-card {
+    min-height: auto;
+    padding: 1.25rem;
+  }
+
+  .service-card-top {
+    margin-bottom: 1.3rem;
+  }
+
+  .service-card-features {
+    margin: 1rem 0 1.2rem;
+  }
+
+  .services-bottom-note {
+    flex-wrap: wrap;
+  }
+
+  .services-bottom-note p {
+    flex-basis: calc(100% - 2.5rem);
+  }
+
+  .services-bottom-note a {
+    margin-left: 2rem;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-service-card,
+  .service-card-icon,
+  .service-card-decoration,
+  .service-link-arrow,
+  .services-main-link span {
+    transition: none;
+  }
+}

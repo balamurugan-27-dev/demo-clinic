@@ -1,0 +1,160 @@
+
+/* ================================
+   GREEN APPOINTMENT SECTION
+================================ */
+
+.footer-cta {
+  background: var(--color-forest);
+  padding: 3.5rem var(--page-gutter);
+}
+
+.footer-cta-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-cta-eyebrow {
+  display: block;
+  margin-bottom: 0.8rem;
+
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.footer-cta-content h2 {
+  margin: 0;
+
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.footer-cta-content p {
+  margin: 0.65rem 0 0;
+
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--text-sm);
+}
+
+/* CTA Button */
+
+.footer-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+
+  padding: 0.85rem 1.3rem;
+  border-radius: var(--radius-pill);
+
+  background: var(--color-coral);
+  color: var(--color-botanical);
+
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: var(--transition-normal);
+}
+
+.footer-cta-button:hover {
+  background: var(--color-white);
+  transform: translateY(-3px);
+}
+
+.footer-cta-button span {
+  transition: transform 0.2s ease;
+}
+
+.footer-cta-button:hover span {
+  transform: translateX(4px);
+}
+
+/* ================================
+   BOTTOM FOOTER
+================================ */
+
+.clinic-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  padding: 1.4rem var(--page-gutter);
+
+  background: var(--color-ivory);
+  color: var(--color-botanical);
+
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+}
+
+.clinic-footer-brand {
+  white-space: nowrap;
+}
+
+.clinic-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.clinic-footer-links a {
+  color: var(--color-botanical);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.clinic-footer-links a:hover {
+  color: var(--color-coral);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 650px) {
+  .footer-cta {
+    padding: 2.8rem var(--page-gutter);
+  }
+
+  .footer-cta-container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer-cta-content h2 {
+    max-width: 400px;
+  }
+
+  .clinic-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .clinic-footer-links {
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-cta-button,
+  .footer-cta-button span,
+  .clinic-footer-links a {
+    transition: none;
+  }
+}
