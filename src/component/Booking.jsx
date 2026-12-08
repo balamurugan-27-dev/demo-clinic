@@ -176,7 +176,7 @@ export default function Booking() {
           HAVEN <span>/ APPOINTMENTS</span>
         </a>
 
-        <a href="tel:+15550140198" className="booking-help">
+        <a href="tel:+919342179799" className="booking-help">
           Need help? <strong>Contact us</strong>
         </a>
       </header>

@@ -1,4 +1,9 @@
 
+/* =========================================================
+   HAVEN CLINIC — IMAGE MARQUEE
+   Infinite animation + Manual drag + Touch swipe
+   ========================================================= */
+
 /* Main section */
 .clinic-gallery {
   padding-block: clamp(3.5rem, 7vw, 6rem);
@@ -27,6 +32,17 @@
 .clinic-marquee {
   width: 100%;
   overflow: hidden;
+
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* Allow vertical page scrolling on mobile */
+  touch-action: pan-y;
+}
+
+.clinic-marquee.is-dragging {
+  cursor: grabbing;
 }
 
 /* Moving track */
@@ -34,44 +50,38 @@
   display: flex;
   width: max-content;
   gap: 1.25rem;
-  animation: clinic-scroll 35s linear infinite;
+
+  will-change: transform;
 }
 
 /* Individual images */
 .clinic-marquee-item {
   flex: 0 0 clamp(260px, 32vw, 420px);
   height: clamp(220px, 28vw, 340px);
+
   overflow: hidden;
   border-radius: var(--radius-xl);
+
   background: var(--color-mint);
   box-shadow: var(--shadow-soft);
 }
 
 .clinic-marquee-item img {
+  display: block;
   width: 100%;
   height: 100%;
+
   object-fit: cover;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+
   transition: transform 500ms ease;
 }
 
 .clinic-marquee-item:hover img {
   transform: scale(1.05);
-}
-
-/* Infinite scrolling animation */
-@keyframes clinic-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 0.625rem));
-  }
-}
-
-/* Pause on hover */
-.clinic-marquee:hover .clinic-marquee-track {
-  animation-play-state: paused;
 }
 
 /* Tablet */
@@ -82,7 +92,6 @@
 
   .clinic-marquee-track {
     gap: 1rem;
-    animation-duration: 28s;
   }
 
   .clinic-marquee-item {
@@ -96,6 +105,7 @@
   .clinic-marquee-item {
     flex-basis: 240px;
     height: 200px;
+
     border-radius: var(--radius-lg);
   }
 
@@ -106,7 +116,7 @@
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .clinic-marquee-track {
-    animation: none;
+  .clinic-marquee-item img {
+    transition: none;
   }
 }
