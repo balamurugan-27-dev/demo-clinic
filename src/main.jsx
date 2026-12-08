@@ -9,6 +9,9 @@ import Booking from "./component/Booking";
 import Header from "./component/Header";
 
 import ScrollToSection from "./component/ScrollToSection";
+import ViewAppointments from "./component/ViewAppointments";
+import Appointments from "./component/Appointments";
+import Footer from "./component/Footer";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
 
@@ -21,6 +24,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Header/>
           <Booking/></>
           }/>
+
+          <Route path="/viewappointments" element={
+            <>
+            <Header/> 
+            <Appointments/>
+            <Footer/>
+            </>
+          } />
       </Routes>
     </BrowserRouter>
 );

@@ -8,7 +8,7 @@ export default function Header() {
   const navLinks = [
     { name: "Our approach", path: "/" },
     { name: "Care & services", path: "/#services" },
-    { name: "Our clinicians", path: "/" },
+    { name: "See Appointments", path: "/viewappointments" },
     { name: "Patient stories", path: "/" },
   ];
 

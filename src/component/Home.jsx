@@ -1,5 +1,6 @@
 import React from "react";
 import "../css/Home.css";
+import { Link } from "react-router";
 
 export default function Home() {
   return (
@@ -28,12 +29,12 @@ export default function Home() {
           </p>
 
           <div className="clinic-hero-actions">
-            <a href="#appointment" className="btn btn-primary">
+            <Link  to="/viewappointments" className="btn btn-primary">
               Book an Appointment
               <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
 
-            <a href="#services" className="btn btn-secondary">
+            <a href="/#services" className="btn btn-secondary">
               Explore Our Services
             </a>
           </div>

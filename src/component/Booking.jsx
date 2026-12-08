@@ -2,17 +2,16 @@
 import React, { useState } from "react";
 import "../css/Booking.css";
 
-const visitTypes = [
-  "First visit",
-  "Follow-up",
-  "Virtual",
-];
+const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbz_sTMIUIat4koZ6Wr1wgYolh6jSdSslrLU1yHa0a74VZmidTZP8MkG6XQfSGLP7eQs/exec";
+
+const visitTypes = ["First visit", "Follow-up", "Virtual"];
 
 const services = [
   "Primary Care",
-  "Women's Health",
-  "Mental Wellbeing",
-  "Diagnostics",
+  "Pombala Soku ",
+  "Gaaji Problem",
+  "Aanmai kuraivu",
 ];
 
 const timeSlots = [
@@ -30,6 +29,10 @@ export default function Booking() {
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
+  const [submitStatus, setSubmitStatus] = useState("");
+
   const [patient, setPatient] = useState({
     name: "",
     email: "",
@@ -43,7 +46,11 @@ export default function Booking() {
     date.setDate(date.getDate() + index + 1);
 
     return {
-      value: date.toISOString().split("T")[0],
+      value: [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0"),
+      ].join("-"),
       day: date.toLocaleDateString("en-US", {
         weekday: "short",
       }),
@@ -57,21 +64,26 @@ export default function Booking() {
   // Visit type handler
   const handleVisitTypeChange = (type) => {
     setVisitType(type);
+    setSubmitMessage("");
   };
 
   // Service handler
   const handleServiceChange = (event) => {
     setService(event.target.value);
+    setSubmitMessage("");
   };
 
   // Date handler
   const handleDateChange = (date) => {
     setSelectedDate(date);
+    setSelectedTime("");
+    setSubmitMessage("");
   };
 
   // Time handler
   const handleTimeChange = (time) => {
     setSelectedTime(time);
+    setSubmitMessage("");
   };
 
   // Patient details handler
@@ -79,16 +91,80 @@ export default function Booking() {
     const { name, value } = event.target;
 
     setPatient((previous) => ({
-    ...previous,
-    [name] :value
+      ...previous,
+      [name]: value,
     }));
+
+    setSubmitMessage("");
   };
 
   // Form submit handler
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Add your appointment submission functionality here
+    if (isSubmitting) return;
+
+    // Validate appointment selections
+    if (!visitType || !service || !selectedDate || !selectedTime) {
+      setSubmitStatus("error");
+      setSubmitMessage("Please complete all appointment selections.");
+      return;
+    }
+
+    const appointmentData = {
+      name: patient.name.trim(),
+      email: patient.email.trim(),
+      phone: patient.phone.trim(),
+      message: patient.message.trim(),
+      visitType,
+      service,
+      selectedDate,
+      selectedTime,
+    };
+
+    try {
+      setIsSubmitting(true);
+      setSubmitMessage("");
+      setSubmitStatus("");
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify(appointmentData),
+      });
+
+      // no-cors does not allow reading the Apps Script response.
+      setSubmitStatus("success");
+      setSubmitMessage(
+        "Your appointment request has been submitted. The clinic will contact you."
+      );
+
+      // Reset form
+      setVisitType("");
+      setService("");
+      setSelectedDate("");
+      setSelectedTime("");
+
+      setPatient({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.error("Appointment submission error:", error);
+
+      setSubmitStatus("error");
+      setSubmitMessage(
+        "Unable to submit your appointment. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -291,10 +367,24 @@ export default function Booking() {
             />
           </div>
 
-    
+          {/* Submission Status */}
+          {submitMessage && (
+            <p
+              className={`booking-submit-message ${submitStatus}`}
+              role="status"
+            >
+              {submitMessage}
+            </p>
+          )}
 
-          <button type="submit" className="booking-submit">
-            Request appointment <span>→</span>
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="booking-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Submitting..." : "Request appointment"}
+            {!isSubmitting && <span>→</span>}
           </button>
 
         </form>

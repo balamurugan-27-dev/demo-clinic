@@ -20,7 +20,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <a href="#appointment-form" className="footer-cta-button">
+          <a href="/Booking" className="footer-cta-button">
             Book your visit <span>→</span>
           </a>
         </div>
@@ -29,7 +29,7 @@ export default function Footer() {
       {/* Bottom Footer */}
       <footer className="clinic-footer">
         <div className="clinic-footer-brand">
-          HAVEN CLINIC © 2026
+          Nunvan CLINIC © 2026
         </div>
 
         <nav className="clinic-footer-links">
