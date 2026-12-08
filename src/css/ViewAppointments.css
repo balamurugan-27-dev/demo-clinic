@@ -56,6 +56,9 @@
   color: var(--color-botanical);
   font-size: 1.35rem;
 }
+.appointment-summary-icon-text{
+    text-align: center;
+}
 
 .appointment-icon--pending {
   background: #FFF1D9;

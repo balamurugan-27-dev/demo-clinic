@@ -117,7 +117,7 @@ export default function ViewAppointments({
             <i className="bi bi-calendar2-check"></i>
           </div>
 
-          <div>
+          <div  className="appointment-summary-icon-text">
             <span>Total Appointments</span>
             <h3>{appointments.length}</h3>
           </div>
@@ -128,7 +128,7 @@ export default function ViewAppointments({
             <i className="bi bi-clock-history"></i>
           </div>
 
-          <div>
+          <div className="appointment-summary-icon-text">
             <span>Pending</span>
             <h3>
               {appointments.filter(
@@ -143,7 +143,7 @@ export default function ViewAppointments({
             <i className="bi bi-check-circle"></i>
           </div>
 
-          <div>
+          <div className="appointment-summary-icon-text">
             <span>Confirmed</span>
             <h3>
               {appointments.filter(
