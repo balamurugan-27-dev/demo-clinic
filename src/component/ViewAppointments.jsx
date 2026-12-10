@@ -13,6 +13,7 @@ export default function ViewAppointments({
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
 
+
   const filters = [
     "All",
     "Pending",
@@ -25,7 +26,6 @@ export default function ViewAppointments({
   const filteredAppointments = useMemo(() => {
     return appointments.filter((item) => {
       const searchValue = search.toLowerCase();
-
       const matchesSearch = [
         item["Booking ID"],
         item["Patient Name"],
@@ -81,7 +81,49 @@ export default function ViewAppointments({
       timeZone: "UTC"
     });
   };
+const [updatingId, setUpdatingId] = useState(null);
 
+const handleStatusChange = async (appointment, newStatus) => {
+  const bookingId = appointment["Booking ID"];
+
+  try {
+    setUpdatingId(bookingId);
+
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbz_sTMIUIat4koZ6Wr1wgYolh6jSdSslrLU1yHa0a74VZmidTZP8MkG6XQfSGLP7eQs/exec",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          action: "updateStatus",
+          bookingId: bookingId,
+          status: newStatus
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.message || "Unable to update status");
+    }
+
+    await onRefresh();
+
+  } catch (error) {
+    console.error("Status update error:", error);
+    alert(error.message || "Something went wrong");
+
+    if (onRefresh) {
+      await onRefresh();
+    }
+
+  } finally {
+    setUpdatingId(null);
+  }
+};
   return (
     <section className="appointments-page">
 
@@ -226,6 +268,7 @@ export default function ViewAppointments({
                   <th>Date</th>
                   <th>Time</th>
                   <th>Status</th>
+                  <th>Change status</th>
                 </tr>
               </thead>
 
@@ -264,7 +307,20 @@ export default function ViewAppointments({
                         {item["Status"] || "Unknown"}
                       </span>
                     </td>
-
+                    <td className=" change-status">
+                      <select
+                          value={item["Status"]}
+                          disabled={updatingId === item["Booking ID"]}
+                          onChange={(e) =>
+                            handleStatusChange(item, e.target.value)
+                          }
+                        >
+                          <option value="Pending">Pending</option>
+                          <option value="Confirmed">Confirmed</option>
+                          <option value="Completed">Completed</option>
+                          <option value="Cancelled">Cancelled</option>
+                      </select>
+                    </td>
                   </tr>
                 ))}
               </tbody>

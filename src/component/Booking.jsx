@@ -9,9 +9,11 @@ const visitTypes = ["First visit", "Follow-up", "Virtual"];
 
 const services = [
   "Primary Care",
-  "Pombala Soku ",
-  "Gaaji Problem",
-  "Aanmai kuraivu",
+  "Skin",
+  "Health Checkups",
+  "Laboratory Tests",
+  "Diabetes Care",
+  "Wound Care & Dressing"
 ];
 
 const timeSlots = [
